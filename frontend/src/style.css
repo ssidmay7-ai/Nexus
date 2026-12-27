@@ -1,6 +1,11 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   margin: 0;
   font:
@@ -25,6 +30,7 @@ button,
 .case,
 select {
   cursor: pointer;
+  touch-action: manipulation;
 }
 button,
 .logo,
@@ -56,7 +62,8 @@ i {
   flex: 1;
 }
 .entry {
-  height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
   display: grid;
   place-items: center;
   background: #102338;
@@ -64,6 +71,9 @@ i {
 .entry article {
   max-width: 500px;
   padding: 46px;
+}
+.nav-backdrop {
+  display: none;
 }
 .shell {
   display: grid;
@@ -160,6 +170,8 @@ p {
   padding: 16px 8px;
   margin-bottom: 14px;
   gap: 20px;
+  flex-wrap: wrap;
+  text-align: left;
 }
 .case b {
   min-width: 110px;
@@ -336,6 +348,10 @@ time {
   padding: 15px;
   margin: 20px 0;
 }
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 table {
   width: 100%;
   border-collapse: collapse;
@@ -476,6 +492,91 @@ small {
     display: none;
   }
 }
+@container (width < 560px) {
+  .event {
+    grid-template-columns: auto auto 1fr;
+    gap: 6px 10px;
+  }
+  .event .cite {
+    justify-self: end;
+  }
+  .event span {
+    grid-column: 1 / -1;
+  }
+  .case {
+    gap: 8px 12px;
+    padding: 12px 4px;
+  }
+  .case b {
+    min-width: auto;
+  }
+}
+@media screen and (max-width: 768px) {
+  .shell,
+  .shell.small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 240px;
+    height: 100dvh;
+    z-index: 5;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .shell.nav-open nav {
+    transform: translateX(0);
+    box-shadow: 8px 0 24px #10233844;
+  }
+  .shell.nav-open .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #10233855;
+    z-index: 4;
+  }
+  header {
+    height: auto;
+    min-height: 56px;
+    padding: 8px 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  header button,
+  header select {
+    padding: 6px 9px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  #assistant:not([hidden]) {
+    top: 0;
+    height: 100dvh;
+    z-index: 5;
+    width: min(380px, 100%);
+  }
+  #assistant form {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+}
+@media screen and (max-width: 600px) {
+  .entry article {
+    padding: 24px 20px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  article {
+    padding: 14px;
+  }
+  .shade aside {
+    padding: 18px 16px;
+  }
+}
 .actions {
   margin-top: 16px;
 }
@@ -505,7 +606,10 @@ pre {
   .shade {
     display: none !important;
   }
-  .shell {
+  .nav-backdrop {
+  display: none;
+}
+.shell {
     display: block;
   }
   article {

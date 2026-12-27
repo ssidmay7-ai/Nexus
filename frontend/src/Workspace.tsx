@@ -505,38 +505,40 @@ export default function Workspace({
                 Time {reverse ? "↓" : "↑"}
               </button>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  {["Row", "Time", "From", "To", "Amount"].map((t) => (
-                    <th key={t}>{t}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {records
-                  .filter(
-                    (r) =>
-                      r.file === source.file &&
-                      [r.row, r.time, describe(r)]
-                        .join(" ")
-                        .toLowerCase()
-                        .includes(query.toLowerCase()),
-                  )
-                  .sort((a, b) => (reverse ? b.row - a.row : a.row - b.row))
-                  .map((r) => (
-                    <tr key={r.row} className={source === r ? "anchor" : ""}>
-                      <td>
-                        <button onClick={() => open(r)}>{r.row}</button>
-                      </td>
-                      <td>{r.time}</td>
-                      <td>{r.from}</td>
-                      <td>{r.to}</td>
-                      <td>{r.value ? money(r.value) : "—"}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    {["Row", "Time", "From", "To", "Amount"].map((t) => (
+                      <th key={t}>{t}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {records
+                    .filter(
+                      (r) =>
+                        r.file === source.file &&
+                        [r.row, r.time, describe(r)]
+                          .join(" ")
+                          .toLowerCase()
+                          .includes(query.toLowerCase()),
+                    )
+                    .sort((a, b) => (reverse ? b.row - a.row : a.row - b.row))
+                    .map((r) => (
+                      <tr key={r.row} className={source === r ? "anchor" : ""}>
+                        <td>
+                          <button onClick={() => open(r)}>{r.row}</button>
+                        </td>
+                        <td>{r.time}</td>
+                        <td>{r.from}</td>
+                        <td>{r.to}</td>
+                        <td>{r.value ? money(r.value) : "—"}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
           </aside>
         </div>
       )}

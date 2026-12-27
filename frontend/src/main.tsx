@@ -50,15 +50,24 @@ function App() {
     [page, go] = useState(-1),
     [assistantOpen, setAssistantOpen] = useState(false),
     [small, fold] = useState(false),
+    [mobileNav, setMobileNav] = useState(false),
     [ta, lang] = useState(false),
     [sel, select] = useState(files),
     [loaded, load] = useState(false),
     [creating, create] = useState(false);
   function switchTo(i: number) {
     setAssistantOpen(false);
+    setMobileNav(false);
     setActive(i);
     go(!i && loaded ? 2 : 1);
     create(false);
+  }
+  function toggleNav() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      setMobileNav((v) => !v);
+    } else {
+      fold((v) => !v);
+    }
   }
   const inWorkspace = loaded && active === 0 && page >= 2;
   const brand = (
@@ -72,7 +81,7 @@ function App() {
       <main className="entry">
         <article>
           <Boxes size={46} />
-          <p className="label">NEXUS / DESKTOP PROTOTYPE</p>
+          <p className="label">NEXUS / PORTABLE PROTOTYPE</p>
           <h1>Investigation workspace</h1>
           <p>
             Explore a fictional case using call logs and bank records. No
@@ -85,7 +94,18 @@ function App() {
       </main>
     );
   return (
-    <div className={"shell " + (small ? "small" : "")}>
+    <div
+      className={
+        "shell" +
+        (small ? " small" : "") +
+        (mobileNav ? " nav-open" : "")
+      }
+    >
+      <div
+        className="nav-backdrop"
+        aria-hidden="true"
+        onClick={() => setMobileNav(false)}
+      />
       <nav>
         {brand}
         {links.map((label, i) => {
@@ -98,23 +118,24 @@ function App() {
               className={i === page ? "active" : ""}
               onClick={() => {
                 if (i < 2) setAssistantOpen(false);
+                setMobileNav(false);
                 go(i);
                 create(false);
               }}
             >
               <Icon size={18} />
-              {!small && (ta ? tamil[i] : label)}
+              {(!small || mobileNav) && (ta ? tamil[i] : label)}
             </button>
           );
         })}
-        <footer>{small ? "SD" : "SD   /   Demo officer"}</footer>
+        <footer>{small && !mobileNav ? "SD" : "SD   /   Demo officer"}</footer>
       </nav>
       <section>
         <header>
           <button
             aria-label={small ? "Expand sidebar" : "Collapse sidebar"}
             aria-expanded={!small}
-            onClick={() => fold(!small)}
+            onClick={toggleNav}
           >
             <PanelLeft size={17} />
           </button>

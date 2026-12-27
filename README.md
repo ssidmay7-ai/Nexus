@@ -14,9 +14,9 @@
 
 **Which calls happened within ten minutes of a ₹5 lakh deposit?** NEXUS puts a call log and a bank statement on one timeline. An officer can narrow the search, open the rows behind a finding and decide what belongs in a report.
 
-**[Download the offline demo](https://github.com/ssidmay7-ai/Nexus/raw/refs/heads/main/NEXUS.html)** · [View the timeline](docs/screenshots/timeline.png) · [See the network graph](docs/screenshots/network.png)
+**[Try NEXUS in your browser](https://ssidmay7-ai.github.io/Nexus/)** · [Download the offline demo](https://github.com/ssidmay7-ai/Nexus/raw/refs/heads/main/NEXUS.html) · [View the timeline](docs/screenshots/timeline.png) · [See the network graph](docs/screenshots/network.png)
 
-Open the downloaded `NEXUS.html` in Chrome. The demo runs offline without installation or sign-in. If GitHub shows code, open [NEXUS.html](NEXUS.html) and select **Download raw file**.
+Open the live demo and select **Enter demo as officer**. No download or sign-in is needed. For offline use, download `NEXUS.html` and open it in Chrome. If GitHub shows code, open [NEXUS.html](NEXUS.html) and select **Download raw file**.
 
 ![NEXUS showing the call timeline and a sample answer with links to the source rows](docs/screenshots/assistant.png)
 
